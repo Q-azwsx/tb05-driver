@@ -1,9 +1,10 @@
 #include "at_ble.h"
+#include "at.h"
 #include <stdint.h>
 #include <string.h>
 
 int at_blename_set(int dev_id, const char *name, bool save_flash) {
-		at_pop(at_readable_len());
+	at_pop(at_readable_len());
     int ret = at_sendseq(dev_id, "AT+BLENAME=", name, "\r\n");
 		if (ret == AT_OK) {
 			ret = at_wait_ok();
@@ -62,7 +63,8 @@ int at_bleadven_set(int dev_id, bool en) {
 }
 
 int at_blescan(int dev_id, const char *target_name, char mac[12]) {
-		int len = strlen(target_name);
+	int len = strlen(target_name);
+	at_pop(at_readable_len());
     int ret = at_send(dev_id, (const uint8_t *) "AT+BLESCAN\r\n", strlen("AT+BLESCAN\r\n"));
     if (ret != AT_OK) {
         return ret;
