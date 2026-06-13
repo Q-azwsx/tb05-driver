@@ -102,7 +102,10 @@ int at_blescan(int dev_id, const char *target_name, char mac[12]) {
 }
 
 int at_bleconnect(int dev_id, const char mac[12]) {
-    int ret = at_sendseq(dev_id, "AT+BLECONNECT=", mac, "\r\n");
+	char _mac[13];
+	memcpy(_mac, mac, 12);
+	_mac[12] = 0;
+    int ret = at_sendseq(dev_id, "AT+BLECONNECT=", _mac, "\r\n");
 		if (ret == AT_OK) {
 			ret = at_wait_ok();
 		}
