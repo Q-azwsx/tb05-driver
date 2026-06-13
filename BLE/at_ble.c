@@ -112,13 +112,14 @@ int at_bleconnect(int dev_id, const char mac[12]) {
 		return ret;
 }
 
+
 int at_exit_tranfer(int dev_id) {
     const uint8_t cmd [] = "+++";
     int ret = at_send(dev_id, (const uint8_t *)cmd, strlen((const char *)cmd));
-		if (ret == AT_OK) {
-			ret = at_wait_ok();
-		}
-		return ret;
+	if (ret == AT_OK) {
+		ret = at_wait_ok();
+	}
+	return ret;
 }
 
 int at_blediscon(int dev_id) {
@@ -131,6 +132,6 @@ int at_blediscon(int dev_id) {
 }
 
 int at_blestate(int dev_id, int *state) {
-    const uint8_t cmd [] = "AT+BLESTATE?\r\n";
+    //const uint8_t cmd [] = "AT+BLESTATE?\r\n";
 		return 0;
 }

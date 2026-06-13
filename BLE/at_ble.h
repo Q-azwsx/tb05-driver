@@ -8,10 +8,11 @@ typedef enum AT_BLE_Mode {BLE_SLAVE = 0, BLE_MASTER = 1, BLE_IBEACON = 2, BLE_OF
 
 int at_blename_set(int dev_id, const char *name, bool save_flash);
 
-/* Incompleted */
 int at_blename_get(int dev_id, char *name_buf);
 
 int at_blemode_set(int dev_id, int mode);
+
+int at_exit_tranfer(int dev_id);
 
 int at_blediscon(int dev_id);
 
@@ -20,6 +21,8 @@ int at_blestate(int dev_id, int *state);
 /* 从机命令 */
 
 int at_bleadven_set(int dev_id, bool en);
+
+
 
 /* 使用 DISENABLE 禁用 pin */
 int at_bleauth_set(int dev_id, const char *code);

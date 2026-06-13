@@ -4,7 +4,7 @@
 #include "at.h"
 #include "BLE/at_ble.h"
 
-#define TB05_HW_RST() do { HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1, GPIO_PIN_RESET); HAL_Delay(1); HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1, GPIO_PIN_SET);} while(0)
+#define TB05_HW_RST() do { HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1, GPIO_PIN_RESET); HAL_Delay(20); HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1, GPIO_PIN_SET);} while(0)
 #define TB05_BLINK(L)
 
 // Common fucntions
@@ -21,7 +21,11 @@ int tb05_read_blocking(int dev_id, uint8_t *data, int size);
 
 /* 断开连接 */
 static inline int tb05_disconnect(int dev_id) {
-    return at_blediscon(dev_id);
+    int ret = at_exit_tranfer(dev_id);
+    if (ret == AT_OK) {
+        ret = at_blediscon(dev_id);
+    }
+    return ret;
 }
 
 
