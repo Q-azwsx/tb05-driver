@@ -29,7 +29,7 @@ void at_pop(uint32_t len);
 
 /* internal functions */
 int at_sendseq(int dev_id, ...);
-uint8_t *at_wait_for(uint8_t *data, uint32_t len, uint32_t timeout);
+uint8_t *at_wait_for(const uint8_t *data, uint32_t len, uint32_t timeout);
 AT_Return at_wait_ok();
 
 /* common function */

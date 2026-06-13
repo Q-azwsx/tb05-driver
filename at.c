@@ -24,7 +24,7 @@ int at_sendseq(int dev_id, ...) {
     return ret;
 }
 
-uint8_t *at_wait_for(uint8_t *data, uint32_t len, uint32_t timeout) {
+uint8_t *at_wait_for(const uint8_t *data, uint32_t len, uint32_t timeout) {
 	uint32_t begin = at_tick();
 	while (1) {
 		if (at_readable_len() >= len) {
