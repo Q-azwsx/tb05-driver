@@ -18,6 +18,11 @@ void tb05_init(int dev_id, const char *name, AT_BLE_Mode mode) {
     while (ret != 0) {
         TB05_HW_RST();
         while (at_wait_ok() != AT_TIMEOUT) {}
+        tb05_disconnect(0);
+        if (ret != AT_ERR && ret != AT_OK) {
+            continue;
+        }
+
         ret = at_rst(dev_id);
         if (ret != AT_OK) {
             continue;

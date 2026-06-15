@@ -13,6 +13,7 @@ int at_blename_get(int dev_id, char *name_buf);
 int at_blemode_set(int dev_id, int mode);
 
 int at_exit_tranfer(int dev_id);
+int at_enter_tranfer(int dev_id);
 
 int at_blediscon(int dev_id);
 

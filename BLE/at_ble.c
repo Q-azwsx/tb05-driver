@@ -109,6 +109,10 @@ int at_bleconnect(int dev_id, const char mac[12]) {
 		if (ret == AT_OK) {
 			ret = at_wait_ok();
 		}
+
+		if (ret == AT_OK) {
+			ret = at_wait_for((const uint8_t *)">", 1, AT_TIMEOUT_TIME) != NULL;
+		}
 		return ret;
 }
 
@@ -122,16 +126,47 @@ int at_exit_tranfer(int dev_id) {
 	return ret;
 }
 
+int at_enter_tranfer(int dev_id) {
+	const uint8_t cmd [] = "AT+TRANSENTER\r\n";
+	int ret = at_send(dev_id, cmd, strlen((const char*)cmd));
+	if (ret == AT_OK) {
+		if (at_wait_for((const uint8_t*)">", 1, AT_TIMEOUT_TIME) != NULL) {
+			at_pop(1);
+			return AT_OK;
+		}
+		else {
+			return AT_TIMEOUT;
+		}
+	}
+	return ret;
+}
+
 int at_blediscon(int dev_id) {
     const uint8_t cmd [] = "AT+BLEDISCON\r\n";
     int ret = at_send(dev_id, cmd, strlen((const char*)cmd));
-		if (ret == AT_OK) {
-			ret = at_wait_ok();
-		}
-		return ret;
+	if (ret == AT_OK) {
+		ret = at_wait_ok();
+	}
+	return ret;
 }
 
 int at_blestate(int dev_id, int *state) {
-    //const uint8_t cmd [] = "AT+BLESTATE?\r\n";
-		return 0;
+    const uint8_t cmd [] = "AT+BLESTATE?\r\n";
+	*state = 0;
+	int ret = at_send(dev_id, cmd, strlen((const char*)cmd));
+	if (ret == AT_OK) {
+		const uint8_t resp[] = "+BLESTATE:";
+		uint8_t *p = at_wait_for(resp, strlen((const char*)resp), AT_TIMEOUT_TIME);
+		if (p != NULL) {
+			at_pop(strlen((const char*)resp));
+			while (at_readable_len() < 1) {}
+			*state = (*at_readptr()) - '0';
+			at_pop(1);
+			ret = AT_OK;
+		}
+		else {
+			ret = AT_TIMEOUT;
+		}
+	}
+	return ret;
 }
