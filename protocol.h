@@ -25,6 +25,7 @@
 #define SQB_TYPE_RESP 0x02
 #define SQB_TYPE_SWITCH 0x03
 #define SQB_TYPE_SELECT 0x04
+#define SQB_TYPE_DATA 0x05
 
 /*
     Indicate a long pack, unimplemented
