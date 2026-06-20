@@ -21,10 +21,9 @@ int tb05_read_blocking(int dev_id, uint8_t *data, int size);
 
 /* 断开连接 */
 static inline int tb05_disconnect(int dev_id) {
-    int ret = at_exit_tranfer(dev_id);
-    if (ret == AT_OK) {
-        ret = at_blediscon(dev_id);
-    }
+    at_exit_tranfer(dev_id);
+
+    int ret = at_blediscon(dev_id);
     if (ret == AT_OK) {
         uint8_t *p = at_wait_for((const uint8_t *) "+EVENT", 6, AT_TIMEOUT_TIME); 
         ret = p == 0;

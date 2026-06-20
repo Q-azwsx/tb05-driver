@@ -111,7 +111,10 @@ int at_bleconnect(int dev_id, const char mac[12]) {
 		}
 
 		if (ret == AT_OK) {
-			ret = at_wait_for((const uint8_t *)">", 1, AT_TIMEOUT_TIME) != NULL;
+			uint8_t *p = at_wait_for((const uint8_t *)">", 1, AT_TIMEOUT_TIME);
+			if (p == NULL) {
+				ret = AT_TIMEOUT;
+			}
 		}
 		return ret;
 }
