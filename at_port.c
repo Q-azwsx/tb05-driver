@@ -7,16 +7,15 @@
 
 #include "rtthread.h"
 #include "rtdef.h"
-#include "stm32f103xb.h"
 
-extern UART_HandleTypeDef huart2;
+extern UART_HandleTypeDef huart4;
 
 static uint32_t at_rp, at_wp;
 static bool at_full;
 
 void at_resume() {
 		at_full = false;
-		HAL_UART_Receive_IT(&huart2, (uint8_t*)at_receive_buf, 1);
+		HAL_UART_Receive_IT(&huart4, (uint8_t*)at_receive_buf, 1);
 }
 
 void at_init() {
@@ -35,7 +34,7 @@ int at_send(int dev_id, const uint8_t *data, uint32_t size) {
 
     switch (dev_id) {
         case 0: 
-            huart = &huart2;
+            huart = &huart4;
             break;
         default:
             return AT_ERR;
@@ -74,11 +73,11 @@ void at_pop(uint32_t len) {
 }
 
 void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart) {
-    if (huart->Instance == USART2) {
+    if (huart->Instance == UART4) {
 		at_receive_buf[AT_BUFFER_LEN + at_wp % AT_BUFFER_LEN] = at_receive_buf[at_wp % AT_BUFFER_LEN];
         at_wp = (at_wp + 1);
         if (at_wp - at_rp < (AT_BUFFER_LEN))
-            HAL_UART_Receive_IT(&huart2, (uint8_t*) at_receive_buf + at_wp % AT_BUFFER_LEN, 1);
+            HAL_UART_Receive_IT(&huart4, (uint8_t*) at_receive_buf + at_wp % AT_BUFFER_LEN, 1);
         else
             at_full = true;
     }
